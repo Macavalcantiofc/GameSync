@@ -1,23 +1,30 @@
-const narratorRanges = [
-  { score: "1", min: -12, max: -6 },
-  { score: "2", min: -6, max: -2 },
-  { score: "3", min: -2, max: 0 },
-  { score: "4", min: 0, max: 2 },
-  { score: "4", min: -2, max: 0 },
-  { score: "3", min: 2, max: 4 },
-  { score: "2", min: 4, max: 8 },
-  { score: "1", min: 8, max: 12 }
+const narratorRotationSteps = [-24, -12, -4, 8, 18, 28];
+const overlayMoveDurationMs = 3600;
+const tipAlignmentOffset = 1.2;
+const scoreArcRanges = [
+  { score: "4", min: 0, max: 1.0 },
+  { score: "3", min: 1.0, max: 3.0 },
+  { score: "2", min: 3.0, max: 7.0 },
+  { score: "1", min: 7.0, max: 13.0 }
 ];
 
-const narratorRotationSteps = [-24, -12, -4, 8, 18, 28];
+const normalizeAngle = (angle) => {
+  let normalized = angle % 360;
+  if (normalized > 180) normalized -= 360;
+  if (normalized < -180) normalized += 360;
+  return normalized;
+};
 
 const getScoreForAngle = (angle, overlayRotation = 0) => {
-  const relativeAngle = angle - overlayRotation;
+  const relativeAngle = normalizeAngle((angle - tipAlignmentOffset) - overlayRotation);
   const absAngle = Math.abs(relativeAngle);
-  if (absAngle <= 1) return "4";
-  if (absAngle <= 3) return "3";
-  if (absAngle <= 7) return "2";
-  if (absAngle <= 12) return "1";
+
+  for (const range of scoreArcRanges) {
+    if (absAngle >= range.min && absAngle <= range.max) {
+      return range.score;
+    }
+  }
+
   return null;
 };
 
@@ -47,22 +54,53 @@ const scheduleOverlayMotion = () => {
 
   let step = 0;
   let remaining = 30;
-  rotateNarratorOverlay(roulette, narratorRotationSteps[step]);
+  let visibleRotation = narratorRotationSteps[step];
+  let countdownInterval = null;
+
+  rotateNarratorOverlay(roulette, visibleRotation);
   if (timer) timer.textContent = "00:30";
 
-  setInterval(() => {
-    remaining -= 1;
-    if (timer) {
-      timer.textContent = `00:${String(Math.max(remaining, 0)).padStart(2, '0')}`;
-    }
-  }, 1000);
+  const updateCurrentHighlight = () => {
+    const needle = roulette.querySelector('.needle-secret');
+    const currentNeedleAngle = Number(needle?.dataset.angle || 14);
+    highlightLegend(roulette, currentNeedleAngle);
+  };
 
-  setInterval(() => {
-    step = (step + 1) % narratorRotationSteps.length;
-    rotateNarratorOverlay(roulette, narratorRotationSteps[step]);
+  const startCountdown = () => {
     remaining = 30;
     if (timer) timer.textContent = "00:30";
-  }, 30000);
+    countdownInterval = window.setInterval(() => {
+      remaining -= 1;
+      if (timer) {
+        timer.textContent = `00:${String(Math.max(remaining, 0)).padStart(2, '0')}`;
+      }
+
+      if (remaining <= 0) {
+        window.clearInterval(countdownInterval);
+        countdownInterval = null;
+
+        step = (step + 1) % narratorRotationSteps.length;
+        const logicalTarget = narratorRotationSteps[step];
+        const animatedTarget = visibleRotation + 360 + (logicalTarget - (visibleRotation % 360));
+        rotateNarratorOverlay(roulette, animatedTarget);
+        visibleRotation = animatedTarget;
+
+        window.setTimeout(() => {
+          overlay.classList.add('resetting');
+          visibleRotation = logicalTarget;
+          rotateNarratorOverlay(roulette, logicalTarget);
+          requestAnimationFrame(() => {
+            overlay.classList.remove('resetting');
+          });
+          updateCurrentHighlight();
+          startCountdown();
+        }, overlayMoveDurationMs);
+      }
+    }, 1000);
+  };
+
+  updateCurrentHighlight();
+  startCountdown();
 };
 
 const bindInteractiveNeedles = () => {
@@ -81,6 +119,7 @@ const bindInteractiveNeedles = () => {
       let angle = Math.atan2(dx, dy) * 180 / Math.PI;
       angle = Math.max(-82, Math.min(82, angle));
       needle.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+      needle.dataset.angle = String(angle);
       if (roulette.classList.contains('narrator-roulette')) {
         highlightLegend(roulette, angle);
       }

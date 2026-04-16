@@ -424,6 +424,7 @@ a {
   inset: 16px;
   border-radius: 999px 999px 0 0;
   transform-origin: 50% 100%;
+  transition: transform 3.6s cubic-bezier(0.22, 1, 0.36, 1);
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 250, 239, 0)),
     conic-gradient(
@@ -442,15 +443,19 @@ a {
   box-shadow: inset 0 10px 18px rgba(255, 255, 255, 0.08);
 }
 
+.narrator-overlay.resetting {
+  transition: none;
+}
+
 .roulette-needle,
 .secret-needle {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: 16px;
   width: 4px;
   height: 286px;
-  border-radius: 999px;
-  transform-origin: 50% calc(100% - 10px);
+  clip-path: polygon(50% 0, 100% 8%, 100% 100%, 0 100%, 0 8%);
+  transform-origin: 50% 100%;
   box-shadow: 0 14px 22px rgba(24, 16, 10, 0.18);
 }
 
@@ -461,14 +466,7 @@ a {
 .roulette-needle::before,
 .secret-needle::before {
   content: "";
-  position: absolute;
-  top: -2px;
-  left: 50%;
-  width: 4px;
-  height: 18px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: currentColor;
+  display: none;
 }
 
 .roulette-needle::after,
@@ -476,13 +474,11 @@ a {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -4px;
-  width: 18px;
-  height: 18px;
+  bottom: -9px;
+  width: 0;
+  height: 0;
   transform: translateX(-50%);
-  border-radius: 50%;
-  background: rgba(27, 23, 20, 0.92);
-  border: 0;
+  background: transparent;
 }
 
 .needle-team { transform: translateX(-50%) rotate(26deg); }
