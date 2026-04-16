@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameSync - Componente da Roleta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="page-nav">
+      <a href="index.html">Galeria</a>
+      <a href="round.html">Rodada</a>
+      <a href="result.html">Resultado</a>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GS</div>
+        <div class="brand-copy">
+          <small>Componente isolado</small>
+          <strong>Roletas da rodada</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip">Iteracao visual</span>
+        <span class="chip">Uma abaixo da outra</span>
+      </div>
+    </header>
+
+    <section class="hero-panel roulette-playground">
+      <div>
+        <span class="eyebrow">Objetivo</span>
+        <h1 class="page-title">Refinar so a mecanica visual da roleta</h1>
+        <p class="meta">Esta pagina remove chat, ranking e resto da rodada para focar apenas na leitura da meia roleta. A primeira versao mostra o que o time ve. A segunda mostra a visao privada do narrador com a faixa de acerto.</p>
+      </div>
+
+      <div class="stacked-roulette">
+        <article class="semi-roulette-card">
+          <span class="eyebrow">Visao do time</span>
+          <h2 class="section-title">Roleta limpa para a discussao coletiva</h2>
+          <div class="semi-roulette roulette-clean interactive-roulette" data-needle=".needle-team">
+            <div class="roulette-needle needle-team"></div>
+            <div class="roulette-base"></div>
+            <span class="roulette-label left">Frio</span>
+            <span class="roulette-label center">Centro</span>
+            <span class="roulette-label right">Quente</span>
+          </div>
+          <div class="roulette-note">Clique e arraste para testar o ponteiro do time</div>
+          <div class="legend" style="margin-top:14px;">
+            <span class="legend-item">Ponteiro do time</span>
+            <span class="legend-item">Sem margens visiveis</span>
+            <span class="legend-item">Giro como relogio</span>
+          </div>
+        </article>
+
+        <article class="semi-roulette-card">
+          <span class="eyebrow">Visao do narrador</span>
+          <h2 class="section-title">Faixa unica com subdivisoes de acerto</h2>
+          <div class="semi-roulette interactive-roulette narrator-roulette" data-needle=".needle-secret">
+            <div class="narrator-overlay"></div>
+            <div class="secret-needle needle-secret"></div>
+            <div class="roulette-base"></div>
+            <span class="roulette-label left">Frio</span>
+            <span class="roulette-label center">Alvo</span>
+            <span class="roulette-label right">Quente</span>
+          </div>
+          <div class="roulette-note">Clique e arraste para mover o ponteiro do narrador</div>
+          <div class="timer-chip">Troca da faixa em <strong id="overlay-timer">00:30</strong></div>
+          <div class="score-legend">
+            <span class="score-key" data-score="1"><span class="score-swatch score-1"></span>1 ponto</span>
+            <span class="score-key" data-score="2"><span class="score-swatch score-2"></span>2 pontos</span>
+            <span class="score-key" data-score="3"><span class="score-swatch score-3"></span>3 pontos</span>
+            <span class="score-key" data-score="4"><span class="score-swatch score-4"></span>4 pontos</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="roulette.js"></script>
+</body>
+</html>
