@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameSync - Resultado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="page-nav">
+      <a href="index.html">Galeria</a>
+      <a href="lobby.html">Lobby</a>
+      <a href="tug.html">Minigame</a>
+      <a href="round.html">Rodada</a>
+      <a href="ranking.html">Ranking</a>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GS</div>
+        <div class="brand-copy">
+          <small>Revelacao da rodada</small>
+          <strong>Time Onda avancou 3 casas</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip">Mentalistas empatados</span>
+        <span class="button">Proxima rodada</span>
+      </div>
+    </header>
+
+    <section class="result-layout">
+      <article class="grid">
+        <section class="result-card panel">
+          <span class="eyebrow">Leitura do espectro</span>
+          <h1 class="page-title">Onde cada um pousou</h1>
+          <div class="result-spectrum">
+            <div class="result-pin pin-target"></div>
+            <div class="result-pin pin-team"></div>
+            <div class="result-pin pin-p1"></div>
+            <div class="result-pin pin-p2"></div>
+            <div class="result-pin pin-p3"></div>
+          </div>
+          <div class="scale">
+            <span>Alvo real</span>
+            <span>Ponteiro do time</span>
+            <span>Palpites individuais</span>
+          </div>
+          <div class="legend" style="margin-top:18px;">
+            <span class="legend-item">Alvo 36%</span>
+            <span class="legend-item">Equipe 41%</span>
+            <span class="legend-item">Margem valida 3</span>
+          </div>
+        </section>
+
+        <section class="dual-panel">
+          <article class="score-card panel">
+            <span class="eyebrow">IA da dica</span>
+            <h2 class="section-title">Margem reduzida</h2>
+            <p class="meta">A dica entregava intensidade suficiente para remover a margem mais externa, mas nao a ponto de invalidar a rodada.</p>
+          </article>
+
+          <article class="score-card panel">
+            <span class="eyebrow">Trilha da equipe</span>
+            <h2 class="section-title">+3 casas para o Time Onda</h2>
+            <div class="trail">
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step active"></div>
+              <div class="trail-step"></div>
+              <div class="trail-step"></div>
+              <div class="trail-step goal"></div>
+            </div>
+          </article>
+        </section>
+      </article>
+
+      <aside class="sidebar-stack">
+        <section class="sidebar-card">
+          <h2 class="section-title">Mentalistas da rodada</h2>
+          <div class="rank-list">
+            <div class="rank-item"><div class="place">1</div><div><strong>Math</strong><div class="meta">Distancia minima ate o alvo</div></div><div class="chip">Empate</div></div>
+            <div class="rank-item"><div class="place">1</div><div><strong>Jo</strong><div class="meta">Mesmo desvio do Math</div></div><div class="chip">Empate</div></div>
+            <div class="rank-item"><div class="place">3</div><div><strong>Sami</strong><div class="meta">Logo atras</div></div><div>+1</div></div>
+          </div>
+        </section>
+
+        <section class="sidebar-card">
+          <h2 class="section-title">Ranking geral</h2>
+          <div class="rank-list">
+            <div class="rank-item"><div class="place">1</div><div><strong>Math</strong><div class="meta">12 pontos de precisao</div></div><div>1 estrela</div></div>
+            <div class="rank-item"><div class="place">2</div><div><strong>Jo</strong><div class="meta">11 pontos de precisao</div></div><div>0 estrela</div></div>
+            <div class="rank-item"><div class="place">3</div><div><strong>Bea</strong><div class="meta">10 pontos de precisao</div></div><div>1 estrela</div></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

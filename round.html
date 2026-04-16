@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameSync - Rodada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="page-nav">
+      <a href="index.html">Galeria</a>
+      <a href="lobby.html">Lobby</a>
+      <a href="tug.html">Minigame</a>
+      <a href="result.html">Resultado</a>
+      <a href="ranking.html">Ranking</a>
+    </nav>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GS</div>
+        <div class="brand-copy">
+          <small>Rodada 04</small>
+          <strong>Time Onda na vez</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip">Discussao 04:12</span>
+        <span class="chip">Sabotagem liberada em 00:14</span>
+        <span class="button">Aprovar posicao</span>
+      </div>
+    </header>
+
+    <section class="round-layout">
+      <article class="grid">
+        <section class="spectrum-card">
+          <span class="eyebrow">Espectro da rodada</span>
+          <h1 class="page-title">Frio x Quente</h1>
+          <p class="meta">Narradora: Bea. Dica enviada: "banho depois de correr". IA classificou como margem reduzida.</p>
+
+          <div class="roulette-layout">
+            <article class="semi-roulette-card">
+              <span class="eyebrow">Visao do time</span>
+              <h2 class="section-title">Roleta limpa para discussao</h2>
+              <div class="semi-roulette roulette-clean">
+                <div class="roulette-needle needle-team"></div>
+                <div class="roulette-base"></div>
+                <span class="roulette-label left">Frio</span>
+                <span class="roulette-label center">Centro</span>
+                <span class="roulette-label right">Quente</span>
+              </div>
+              <div class="legend" style="margin-top:14px;">
+                <span class="legend-item">Controle atual: Rafa</span>
+                <span class="legend-item">Time nao ve margens</span>
+              </div>
+            </article>
+
+            <article class="semi-roulette-card">
+              <span class="eyebrow">Visao privada do narrador</span>
+              <h2 class="section-title">Margem unica com niveis</h2>
+              <div class="semi-roulette">
+                <div class="target-sector"></div>
+                <div class="secret-needle needle-secret"></div>
+                <div class="roulette-base"></div>
+                <span class="roulette-label left">Frio</span>
+                <span class="roulette-label center">Alvo</span>
+                <span class="roulette-label right">Quente</span>
+              </div>
+              <div class="legend" style="margin-top:14px;">
+                <span class="legend-item">Faixa unica tipo pizza</span>
+                <span class="legend-item">Centro vale 4</span>
+                <span class="legend-item">Laterais decaem ate 1</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dual-panel">
+          <article class="panel">
+            <span class="eyebrow">Seu palpite secreto</span>
+            <h2 class="section-title">Travado antes da discussao</h2>
+            <div class="spectrum-bar" style="height:16px;">
+              <div class="team-marker pin-p2"></div>
+            </div>
+            <div class="meta">Seu marcador individual foi salvo e so sera revelado no fim da rodada.</div>
+          </article>
+
+          <article class="panel">
+            <span class="eyebrow">IA da dica</span>
+            <h2 class="section-title">Margem reduzida</h2>
+            <p class="meta">A pista sugere intensidade de forma relativamente direta. A rodada continua valida, mas as margens mais externas deixam de pontuar.</p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <span class="eyebrow">Discussao do time</span>
+          <h2 class="section-title">Ponteiro coletivo</h2>
+          <div class="approval">
+            <div class="vote-strip">
+              <span class="vote"><span class="vote-dot" style="background:#2f5fd0;"></span>Rafa controlando</span>
+              <span class="vote"><span class="vote-dot" style="background:#287159;"></span>Jo aprovou</span>
+              <span class="vote"><span class="vote-dot" style="background:#cf4a39;"></span>Luma aprovou</span>
+              <span class="vote"><span class="vote-dot" style="background:#6a5acd;"></span>Paulo esperando</span>
+            </div>
+            <div class="chat-log">
+              <div class="message"><strong>Bea</strong>Pra mim nao e quente de praia, e quente logo depois do esforco.</div>
+              <div class="message"><strong>Jo</strong>Entao fica acima do meio, mas nao vai tanto.</div>
+              <div class="message"><strong>Rafa</strong>Vou puxar mais uns pontos pro centro.</div>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="sidebar-stack">
+        <section class="sidebar-card">
+          <h2 class="section-title">Maioria do time</h2>
+          <div class="rank-list">
+            <div class="rank-item"><div class="place">3</div><div><strong>Concordam</strong><div class="meta">faltam 2 votos</div></div><div>3/5</div></div>
+          </div>
+        </section>
+
+        <section class="sidebar-card">
+          <h2 class="section-title">Sabotagem adversaria</h2>
+          <h3>Time Vulcao</h3>
+          <div class="meta">Audio restante 00:43</div>
+          <div class="audio-meter"><span style="width:71%;"></span></div>
+          <h3 style="margin-top:18px;">Time Selva</h3>
+          <div class="meta">Audio restante 01:00</div>
+          <div class="audio-meter"><span style="width:100%; background:linear-gradient(90deg,#287159,#74c8a4);"></span></div>
+        </section>
+
+        <section class="sidebar-card">
+          <h2 class="section-title">Chat aberto</h2>
+          <div class="mini-log">
+            <div class="message"><strong>Math</strong>Esse banho ta claramente mais pro centro.</div>
+            <div class="message"><strong>Sami</strong>Time azul ta com medo de arriscar.</div>
+            <div class="message"><strong>Sistema</strong>Sabotagem do Time Vulcao liberada.</div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
